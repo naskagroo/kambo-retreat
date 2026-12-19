@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тест: куда утекает ваша энергия</title>
+<meta name="description" content="Короткий тест из пяти вопросов от Анастасии Гроо. Узнайте, что забирает у вас больше всего сил, и получите бесплатную практику под свой результат.">
+<link rel="canonical" href="https://kambo-retreat.com/test">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Куда утекает ваша энергия?">
+<meta property="og:description" content="Пять вопросов, ваш результат и бесплатная практика под него.">
+<meta property="og:image" content="https://kambo-retreat.com/img/portrait.jpg">
+<meta property="og:url" content="https://kambo-retreat.com/test">
+<meta name="theme-color" content="#0d1611">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#0d1611;color:#ece4d3;font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1080px;margin:0 auto;padding:28px max(4vw,16px) 56px}
+[hidden]{display:none!important}
+h1,h2{margin:0 0 18px;font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,64px)}
+h2{font-size:clamp(30px,4.6vw,44px)}
+h1:focus,h2:focus{outline:none}
+p{margin:0 0 16px;max-width:60ch}
+a{color:#e0b35a}
+.soft{color:#c9c0ad}
+.small{font-size:14px;color:#c9c0ad}
+.btn,.btn2{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:10px 28px;border-radius:999px;font:600 17px/1.3 Manrope,system-ui,sans-serif;text-align:center;text-decoration:none;cursor:pointer;border:1px solid #e0b35a;background:#e0b35a;color:#16120a}
+.btn:hover{background:#f3d08a}
+.btn2{background:transparent;border-color:#4d6b56;color:#ece4d3;font-weight:500}
+.btn2:hover{border-color:#e0b35a;color:#f3d08a}
+:focus-visible{outline:2px solid #f3d08a;outline-offset:3px}
+.start{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center}
+.start img{display:block;width:100%;max-width:380px;margin-inline:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 30%;border-radius:200px 200px 24px 24px;border:2px solid #e0b35a}
+.quiz,.result{max-width:720px;margin:0 auto}
+.steps{display:flex;gap:8px;margin:8px 0 12px}
+.steps i{flex:1;height:5px;border-radius:5px;background:#2c4535}
+.steps i.on{background:#e0b35a}
+.opts{display:grid;gap:12px;margin:26px 0}
+.opts button{min-height:64px;padding:14px 22px;border-radius:20px;border:1px solid #2c4535;background:#132219;color:#ece4d3;font:500 17px/1.45 Manrope,system-ui,sans-serif;text-align:left;cursor:pointer}
+.opts button:hover,.opts button.sel{border-color:#e0b35a;background:#1a2e22}
+.back{min-height:44px;padding:0;border:0;background:none;color:#c9c0ad;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.gift{margin:30px 0;padding:28px;border-radius:24px;background:#1a2e22}
+.gift h3{margin:0 0 8px;font:600 28px/1.15 'Cormorant Garamond',Georgia,serif}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+@media(max-width:720px){
+ main{padding-top:18px}
+ .start{grid-template-columns:minmax(0,1fr);gap:24px}
+ .start img{order:-1;max-width:210px}
+ .btn,.btn2{width:100%}
+ .gift{padding:24px 20px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section id="start" class="start">
+ <div>
+  <h1>Куда утекает ваша энергия?</h1>
+  <p>Бывает, что вы высыпаетесь и отдыхаете, а сил всё равно нет. Ответьте на пять вопросов, и вы увидите, что забирает их чаще всего.</p>
+  <p class="soft">В конце вас ждёт бесплатная практика под ваш результат. Тест подготовила для вас Анастасия Гроо, специалист по психосоматике и телесно-ориентированным практикам.</p>
+  <button class="btn" id="go" type="button">Пройти тест</button>
+ </div>
+ <img src="img/portrait.jpg" alt="Анастасия Гроо">
+</section>
+
+<section id="quiz" class="quiz" hidden>
+ <div class="steps" id="steps" aria-hidden="true"></div>
+ <p class="small" id="count"></p>
+ <h2 id="q" tabindex="-1"></h2>
+ <div class="opts" id="opts"></div>
+ <button class="back" id="back" type="button">Вернуться назад</button>
+</section>
+
+<section id="result" class="result" hidden>
+ <p class="soft">Больше всего сил у вас забирает</p>
+ <h1 id="rt" tabindex="-1"></h1>
+ <div id="rb"></div>
+ <div class="gift">
+  <h3 id="gt"></h3>
+  <p id="gd"></p>
+  <a class="btn" id="gl" target="_blank" rel="noopener">Забрать практику в Telegram</a>
+ </div>
+ <p>Напишите под постом в Telegram, какой результат получился у вас и узнали ли вы себя.</p>
+ <div class="row">
+  <button class="btn2" id="share" type="button">Отправить тест подруге</button>
+  <button class="back" id="again" type="button">Пройти ещё раз</button>
+ </div>
+ <p class="small" id="note" role="status" style="margin-top:14px"></p>
+ <p class="small">Тест помогает понаблюдать за собой и не является диагнозом. Если усталость не проходит неделями, обратитесь к врачу.</p>
+</section>
+</main>
+
+<script>
+{
+const URL_TEST='https://kambo-retreat.com/test', CH='https://t.me/anastasia_groo/';
+// Порядок ответов везде один: вина, тревога, спасательство, злость
+const Q=[
+ ['Вас просят о помощи, а сил нет. Что происходит?',['Я соглашаюсь, потому что иначе мне будет стыдно.','Я соглашаюсь, а потом долго думаю, всё ли сделано правильно.','Я бросаю свои дела, ведь без меня не справятся.','Я соглашаюсь, а внутри злюсь.']],
+ ['Что мешает вам отдыхать?',['Мне кажется, что отдых нужно сначала заслужить.','Я не могу остановить мысли.','Я думаю о проблемах близких.','Я вспоминаю, кто и чем меня задел.']],
+ ['Что вы чувствуете после ссоры?',['Я чувствую вину, даже если правда на моей стороне.','Я боюсь, что теперь всё разрушится.','Я сразу иду мирить и успокаивать.','Я молчу, но долго ношу это в себе.']],
+ ['Где тело напрягается чаще всего?',['У меня тяжелеет в груди.','У меня сжимается живот.','У меня ноют плечи и спина.','У меня сжимаются челюсть или горло.']],
+ ['Какая мысль приходит к вам чаще?',['«Я опять кого-то подвожу».','«А вдруг что-то пойдёт не так?»','«Если не я, то кто?»','«Почему я снова это терплю?»']]
+];
+const R=[
+ {t:'Чувство вины',pick:'Мне часто кажется, что я делаю для других недостаточно.',
+  p:['Вы стараетесь быть хорошим человеком для всех и каждый отказ переживаете как проступок. Поэтому вы часто говорите «да», когда внутри всё говорит «нет».','Силы уходят даже не на сами дела, а на постоянную проверку: не обидели ли вы кого-то, достаточно ли вы сделали, имеете ли право отдохнуть.','Попробуйте сегодня заметить один момент, когда вы соглашаетесь из вины, и спросите себя: чего на самом деле хочу я?'],
+  g:'Медитация на принятие себя',d:'Она длится около 15 минут и помогает побыть с собой без оценки и требований.',l:534},
+ {t:'Тревога',pick:'Я всё время жду, что что-то пойдёт не так.',
+  p:['Вы заранее проживаете то, что ещё не случилось, и поэтому устаёте раньше, чем начинается день.','Голова перебирает варианты, а тело в это время остаётся в напряжении, как будто опасность уже рядом. Отдохнуть в таком состоянии трудно, даже если вы просто лежите.','Когда заметите, что мысли побежали вперёд, почувствуйте стопы на полу и сделайте медленный выдох. Так вы возвращаетесь туда, где находитесь сейчас.'],
+  g:'Дыхательная практика от тревоги',d:'Она занимает меньше шести минут, и к ней можно вернуться в любой момент, когда накрывает.',l:538},
+ {t:'Привычка всех спасать',pick:'Я решаю чужие проблемы раньше, чем свои.',
+  p:['Вы несёте ответственность за других, и на собственную жизнь сил почти не остаётся.','Вы замечаете, кому плохо, раньше, чем человек сам об этом скажет, и сразу включаетесь. А свою усталость вы видите последней, когда тело уже не даёт её не замечать.','Прежде чем в следующий раз броситься помогать, спросите себя: меня об этом просили? И есть ли у меня сейчас на это силы?'],
+  g:'«Энергетическая аптечка»',d:'Это PDF с короткими практиками на каждый день. Начните с той, что помогает при усталости.',l:344},
+ {t:'Подавленная злость',pick:'Я терплю и молчу, хотя внутри всё кипит.',
+  p:['Вы сдерживаете то, что хочется сказать, и само это усилие забирает энергию.','Снаружи вы можете казаться спокойным человеком, а внутри ещё долго продолжаете разговор, который не состоялся. Злость при этом не делает вас плохим человеком, она показывает, где нарушили ваши границы.','Попробуйте написать на бумаге всё, что вы не сказали. Отправлять это никому не нужно, важно дать этим словам выйти.'],
+  g:'«Энергетическая аптечка»',d:'Это PDF с короткими практиками на каждый день. Начните с той, что помогает при злости.',l:344}
+];
+const $=i=>document.getElementById(i);
+let a=[],n=0,tie=null;
+const show=id=>{for(const s of['start','quiz','result'])$(s).hidden=s!==id;scrollTo(0,0)};
+const options=(list,sel,fn)=>{$('opts').replaceChildren(...list.map((t,i)=>{const b=document.createElement('button');b.type='button';b.textContent=t;if(i===sel)b.className='sel';b.onclick=()=>fn(i);return b}))};
+function ask(){
+ tie=null;
+ $('steps').innerHTML=Q.map((_,i)=>`<i class="${i<=n?'on':''}"></i>`).join('');
+ $('count').textContent=`Вопрос ${n+1} из ${Q.length}`;
+ $('q').textContent=Q[n][0];
+ options(Q[n][1],a[n],i=>{a[n]=i;if(n<Q.length-1){n++;ask()}else finish()});
+ show('quiz');$('q').focus({preventScroll:true});
+}
+function finish(){
+ const c=[0,0,0,0];a.forEach(i=>c[i]++);
+ const m=Math.max(...c),top=[0,1,2,3].filter(i=>c[i]===m);
+ if(top.length===1)return result(top[0]);
+ tie=top;
+ $('count').textContent='Ответы разделились поровну, остался последний выбор';
+ $('q').textContent='Что из этого сейчас больше про вас?';
+ options(top.map(i=>R[i].pick),-1,i=>result(top[i]));
+ show('quiz');$('q').focus({preventScroll:true});
+}
+function result(i){
+ const r=R[i];
+ $('rt').textContent=r.t;
+ $('rb').replaceChildren(...r.p.map(t=>{const p=document.createElement('p');p.textContent=t;return p}));
+ $('gt').textContent=r.g;$('gd').textContent=r.d;$('gl').href=CH+r.l;$('note').textContent='';
+ show('result');$('rt').focus({preventScroll:true});
+}
+$('go').onclick=()=>{a=[];n=0;ask()};
+$('again').onclick=$('go').onclick;
+$('back').onclick=()=>{if(tie){ask()}else if(n>0){n--;ask()}else show('start')};
+$('share').onclick=async()=>{
+ const text='Мне попался тест «Куда утекает ваша энергия?» Попробуй пройти:';
+ if(navigator.share){try{await navigator.share({text,url:URL_TEST});return}catch(e){if(e.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(text+' '+URL_TEST);$('note').textContent='Ссылка скопирована, её можно вставить в любой чат.'}
+ catch(e){$('note').textContent='Скопируйте ссылку: '+URL_TEST}
+};
+}
+</script>
+</body>
+</html>
